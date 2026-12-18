@@ -80,7 +80,7 @@ export async function assertOriginalContent(page: Page, name: string) {
   await expect(content.locator('.letter-subtitle')).toHaveText(invitation.subtitle)
   await expect(content.locator('.letter-crown')).toHaveText(invitation.decoration)
   await expect(content.locator('[data-visitor-name]')).toHaveText(name)
-  await expect(content.locator('.letter-greeting')).toHaveText(`عزيزي الشماس ${name}،`)
+  await expect(content.locator('.letter-greeting')).toHaveText(`عزيزي الشماس / ه ${name}،`)
   await expect(content.locator('.letter-body')).toHaveText(invitation.body)
   await expect(content.locator('.letter-date')).toHaveText(invitation.dates)
   await expect(content).toContainText(invitation.days)

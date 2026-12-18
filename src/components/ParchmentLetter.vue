@@ -24,7 +24,7 @@ defineExpose({ skip: () => ink.value?.skip() })
         <h1 class="letter-title" data-ink-block data-ink-direction="ltr" dir="ltr" lang="cop">{{ invitation.title }}</h1>
         <p class="letter-subtitle" data-ink-block>{{ invitation.subtitle }}</p>
       </header>
-      <p class="letter-greeting" data-ink-block>عزيزي الشماس <bdi class="letter-name" data-visitor-name>{{ visitorName }}</bdi>،</p>
+      <p class="letter-greeting" data-ink-block>عزيزي الشماس / ه <bdi class="letter-name" data-visitor-name>{{ visitorName }}</bdi>،</p>
       <p class="letter-body" data-ink-block>{{ invitation.body }}</p>
       <div class="letter-event">
         <p data-ink-block>📅 <strong>الميعاد:</strong> {{ invitation.days }}</p>
