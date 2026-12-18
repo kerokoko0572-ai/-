@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900" viewBox="0 0 700 900">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#eddbb5"/><stop offset=".38" stop-color="#efdeb7"/><stop offset=".73" stop-color="#e7d0a1"/><stop offset="1" stop-color="#dfc28f"/>
+    </linearGradient>
+    <radialGradient id="edge" cx=".5" cy=".48" r=".73">
+      <stop offset=".45" stop-color="#8c5b25" stop-opacity="0"/><stop offset=".8" stop-color="#90602c" stop-opacity=".08"/><stop offset="1" stop-color="#755020" stop-opacity=".33"/>
+    </radialGradient>
+    <radialGradient id="stain">
+      <stop stop-color="#94622c" stop-opacity=".12"/><stop offset=".65" stop-color="#9e723c" stop-opacity=".06"/><stop offset="1" stop-color="#9e723c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a1804c" stop-opacity="0"/><stop offset=".42" stop-color="#886532" stop-opacity=".06"/><stop offset=".48" stop-color="#806033" stop-opacity=".16"/><stop offset=".55" stop-color="#fff4d9" stop-opacity=".3"/><stop offset="1" stop-color="#fff4d9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fibers" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78 .48" numOctaves="2" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .25 0 0 0 0 .17 0 0 0 0 .08 0 0 0 .16 0"/>
+    </filter>
+    <pattern id="grain" width="140" height="150" patternUnits="userSpaceOnUse"><rect width="140" height="150" filter="url(#fibers)"/></pattern>
+  </defs>
+  <rect width="700" height="900" fill="url(#paper)"/>
+  <rect width="700" height="900" fill="url(#edge)"/>
+  <ellipse cx="45" cy="135" rx="125" ry="190" fill="url(#stain)"/>
+  <ellipse cx="635" cy="775" rx="135" ry="155" fill="url(#stain)"/>
+  <ellipse cx="520" cy="38" rx="175" ry="115" fill="url(#stain)"/>
+  <ellipse cx="178" cy="620" rx="160" ry="220" fill="url(#stain)" opacity=".45"/>
+  <path d="M0 298Q175 302 350 299T700 301V311Q345 308 0 310Z" fill="url(#fold)"/>
+  <path d="M0 599Q175 602 350 600T700 602V613Q345 609 0 611Z" fill="url(#fold)"/>
+  <path d="M349 0Q352 150 349 302T351 600T348 900" fill="none" stroke="#765129" stroke-opacity=".035" stroke-width="1.5"/>
+  <rect width="700" height="900" fill="url(#grain)"/>
+</svg>
