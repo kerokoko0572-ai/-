@@ -25,7 +25,7 @@ defineExpose({ skip: () => ink.value?.skip() })
         <p class="letter-subtitle" data-ink-block>{{ invitation.subtitle }}</p>
       </header>
       <p class="letter-greeting" data-ink-block>عزيزي الشماس / ه <bdi class="letter-name" data-visitor-name>{{ visitorName }}</bdi>،</p>
-      <p class="letter-body" data-ink-block>{{ invitation.body }}</p>
+      <p v-for="(paragraph, index) in invitation.body" :key="index" class="letter-body" data-ink-block data-ink-paragraph>{{ paragraph }}</p>
       <div class="letter-event">
         <p data-ink-block>📅 <strong>الميعاد:</strong> {{ invitation.days }}</p>
         <p class="letter-date" data-ink-block>{{ invitation.dates }}</p>
@@ -54,7 +54,8 @@ defineExpose({ skip: () => ink.value?.skip() })
 .letter-greeting,.letter-body,.letter-event p,.letter-signature p{font-size:20px;line-height:1.9;margin:0}
 .letter-greeting{margin-bottom:12px;overflow-wrap:anywhere}
 .letter-name{font-family:'Aref Ruqaa','Amiri',serif;font-size:1.2em;font-weight:700;overflow-wrap:anywhere;unicode-bidi:isolate}
-.letter-body{text-align:justify;margin-bottom:20px}
+.letter-body{direction:rtl;text-align:right;margin-bottom:22px}
+.letter-body:has(+ .letter-body){margin-bottom:1lh}
 .letter-event{padding:13px 0 14px;margin:0 0 17px;border-block:1px solid #85643444}
 .letter-event p{font-size:18px;line-height:1.85}
 .letter-date{padding-inline-start:26px;unicode-bidi:plaintext}
@@ -65,7 +66,8 @@ defineExpose({ skip: () => ink.value?.skip() })
 .letter-response:empty{display:none}
 .letter-corner{position:absolute;width:29px;height:29px;border-color:#8c6635a0;border-style:solid;pointer-events:none}
 .top-right{top:10px;right:10px;border-width:2px 2px 0 0}.top-left{top:10px;left:10px;border-width:2px 0 0 2px}.bottom-right{bottom:10px;right:10px;border-width:0 2px 2px 0}.bottom-left{bottom:10px;left:10px;border-width:0 0 2px 2px}
-@media(max-width:600px){.parchment-letter{padding:28px 26px 27px}.parchment-letter::before{inset:10px}.letter-heading{margin-bottom:19px}.letter-title{font-size:35px}.letter-subtitle{font-size:20px}.letter-crown{font-size:16px!important}.letter-greeting,.letter-body{font-size:18px;line-height:1.95}.letter-event p{font-size:16.5px;line-height:1.9}.letter-signature p{font-size:17px}.letter-body{margin-bottom:15px}.letter-event{margin-bottom:14px}.letter-corner{width:22px;height:22px}.top-right{right:7px;top:7px}.top-left{left:7px;top:7px}.bottom-right{right:7px;bottom:7px}.bottom-left{left:7px;bottom:7px}}
+@media(max-width:600px){.parchment-letter{padding:28px 26px 27px}.parchment-letter::before{inset:10px}.letter-heading{margin-bottom:19px}.letter-title{font-size:35px}.letter-subtitle{font-size:20px}.letter-crown{font-size:16px!important}.letter-greeting,.letter-body{font-size:18px;line-height:1.95}.letter-event p{font-size:16.5px;line-height:1.9}.letter-signature p{font-size:17px}.letter-body{margin-bottom:22px}.letter-event{margin-bottom:14px}.letter-corner{width:22px;height:22px}.top-right{right:7px;top:7px}.top-left{left:7px;top:7px}.bottom-right{right:7px;bottom:7px}.bottom-left{left:7px;bottom:7px}}
 @media(max-width:360px){.parchment-letter{padding-inline:23px}.letter-body,.letter-greeting{font-size:17px}.letter-event p{font-size:16px}}
 </style>
+
 

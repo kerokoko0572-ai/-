@@ -1,4 +1,4 @@
-import { test } from 'node:test'
+﻿import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import { readFileSync } from 'node:fs'
@@ -33,10 +33,10 @@ test('Apps Script authenticates, validates, sanitizes, inserts and updates under
   assert.equal(h.post({ ...data, responseId: 'bad' }).ok, false)
   const receipt = h.post(data)
   assert.equal(receipt.ok, true); assert.equal(h.rows.length, 2)
-  assert.equal(h.rows[1][0], "'" + data.name); assert.equal(h.rows[1][1], 'حاضر')
+  assert.equal(h.rows[1][0], "'" + data.name); assert.equal(h.rows[1][1], 'هحضر')
   assert.equal(h.rows[1][2], '2026-12-18 21:00:00')
   assert.equal(h.post({ ...data, name: 'كيرلس باسم', answer: 'no' }).ok, true)
-  assert.equal(h.rows.length, 2); assert.equal(h.rows[1][1], 'معتذر')
+  assert.equal(h.rows.length, 2); assert.equal(h.rows[1][1], 'مش هقدر')
   assert.equal(h.released(), 2); assert.equal(h.flushes(), 2)
   for (const name of ['+1', '-1', '@SUM(A1)']) assert.ok(h.context.safeName(name).startsWith("'"))
   assert.equal(h.context.safeName('كيرلس'), 'كيرلس')
@@ -56,8 +56,9 @@ test('dashboard contains live formulas and a chart bound to summary cells', () =
   h.context.Charts = { ChartType: { PIE: 'pie' } }
   h.context.configureDashboard({ getSheetByName: () => sheet })
   assert.ok(formulas.includes('=COUNTA(Responses!D2:D)'))
-  assert.ok(formulas.includes('=COUNTIF(Responses!B2:B,"حاضر")'))
-  assert.ok(formulas.includes('=COUNTIF(Responses!B2:B,"معتذر")'))
+  assert.ok(formulas.includes('=COUNTIF(Responses!B2:B,"هحضر")'))
+  assert.ok(formulas.includes('=COUNTIF(Responses!B2:B,"مش هقدر")'))
   assert.ok(formulas.includes('=IFERROR(B3/B2,0)'))
   assert.equal(chartRanges.length, 1); assert.ok(chartInserted)
 })
+

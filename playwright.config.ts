@@ -23,7 +23,7 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop-chrome',
-      testMatch: '**/invitation.desktop.spec.ts',
+      testMatch: '**/*.desktop.spec.ts',
       use: { viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' },
     },
     {

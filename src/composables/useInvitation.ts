@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { rsvpService, type RSVPAnswer } from '../services/rsvp'
+import { rsvpService, startAnotherRegistration, type RSVPAnswer } from '../services/rsvp'
 export type Scene = 'INTRO' | 'NAME_ENTRY' | 'OWL_DELIVERY' | 'ENVELOPE' | 'OPENING' | 'WRITING' | 'COMPLETED' | 'RSVP'
 export function useInvitation() {
   const scene = ref<Scene>('INTRO'), visitorName = ref(''), response = ref<RSVPAnswer | null>(null)
@@ -24,5 +24,10 @@ export function useInvitation() {
   }
   function replay() { if (!visitorName.value || submitting.value) return; response.value = null; submissionError.value = ''; scene.value = 'OWL_DELIVERY' }
   function changeName() { if (submitting.value) return; response.value = null; submissionError.value = ''; visitorName.value = ''; scene.value = 'NAME_ENTRY' }
-  return { scene, visitorName, response, submitting, submissionError, pendingAnswer, submitName, delivered, openEnvelope, finishOpening, finishWriting, answer, replay, changeName }
+  function registerAnother() {
+    if (submitting.value) return
+    try { startAnotherRegistration(); changeName() }
+    catch { submissionError.value = 'تعذر بدء تسجيل جديد، اسمح بتخزين بيانات الموقع وحاول تاني' }
+  }
+  return { scene, visitorName, response, submitting, submissionError, pendingAnswer, submitName, delivered, openEnvelope, finishOpening, finishWriting, answer, replay, changeName, registerAnother }
 }

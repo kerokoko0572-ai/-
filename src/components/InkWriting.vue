@@ -18,12 +18,16 @@ const { lines, wand, underline, completed, skip } = useWritingAnimation({
 })
 
 function darkRect(line: InkLine) {
-  const width = line.progress >= 1 ? line.width + 2 : Math.max(0, line.width * line.progress - 17)
-  return { x: line.direction === 'rtl' ? line.x + line.width - width : line.x - 1, width }
+  const ink = line.progress >= 1 ? line.width : Math.max(0, line.width * line.progress - 17)
+  const pad = ink > 0 ? 12 : 0
+  const endPad = line.progress >= 1 ? 12 : 0
+  return { x: line.direction === 'rtl' ? line.x + line.width - ink - endPad : line.x - pad, width: ink + pad + endPad }
 }
 function goldRect(line: InkLine) {
   const revealed = line.width * line.progress
-  const width = Math.min(30, revealed) * line.glow
+  // Extend only the starting edge; the moving edge stays exactly at the tip.
+  const pad = revealed > 0 && revealed < 30 ? 12 : 0
+  const width = (Math.min(30, revealed) + pad) * line.glow
   return { x: line.direction === 'rtl' ? line.x + line.width - revealed : line.x + revealed - width, width }
 }
 

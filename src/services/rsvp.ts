@@ -2,6 +2,10 @@ export type RSVPAnswer = 'yes' | 'no'
 export interface RSVPResponse { name: string; answer: RSVPAnswer }
 export interface RSVPReceipt { ok: true; responseId: string; answer: RSVPAnswer; timestamp: string }
 export const RESPONSE_ID_KEY = 'pa-jom-response-id'
+export function startAnotherRegistration(): void {
+  // Persist the new identity before returning to the name screen.
+  localStorage.setItem(RESPONSE_ID_KEY, crypto.randomUUID())
+}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 export function getResponseId(): string {
   const existing = localStorage.getItem(RESPONSE_ID_KEY)

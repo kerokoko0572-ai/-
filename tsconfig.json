@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.js", "api/**/*.ts", "vite.config.js"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "src/**/*.js", "api/**/*.ts", "netlify/**/*.ts", "vite.config.js"]
 }

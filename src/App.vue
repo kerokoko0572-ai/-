@@ -14,7 +14,7 @@ import { useInvitation } from './composables/useInvitation'
 import { useAudio } from './composables/useAudio'
 import { invitation } from './data/invitation'
 
-const { scene, visitorName, response, submitting, submissionError, pendingAnswer, submitName, delivered, openEnvelope, finishOpening, finishWriting, answer, replay, changeName } = useInvitation()
+const { scene, visitorName, response, submitting, submissionError, pendingAnswer, submitName, delivered, openEnvelope, finishOpening, finishWriting, answer, replay, changeName, registerAnother } = useInvitation()
 const audio = useAudio()
 const particles = ref<InstanceType<typeof MagicalParticles> | null>(null)
 const letter = ref<InstanceType<typeof ParchmentLetter> | null>(null)
@@ -51,6 +51,7 @@ function skip() {
 async function rsvp(value: 'yes' | 'no') { if (!await answer(value)) return; audio.play(value === 'yes' ? 'success' : 'owl'); if (value === 'yes') burst(innerWidth / 2, innerHeight * .6, 95) }
 function restart() { skipRequested.value = false; replay(); audio.play('wing'); window.scrollTo({ top: 0, behavior: 'instant' }) }
 function rename() { skipRequested.value = false; busy.value = false; changeName(); window.scrollTo({ top: 0, behavior: 'instant' }) }
+function anotherPerson() { registerAnother(); if (scene.value === 'NAME_ENTRY') { skipRequested.value = false; busy.value = false; window.scrollTo({ top: 0, behavior: 'instant' }) } }
 function writing(position: {x:number;y:number}) {
   particles.value?.spark(position.x, position.y)
   if (performance.now() - lastInkSound > 320) { audio.play('writing'); lastInkSound = performance.now() }
@@ -91,7 +92,7 @@ onBeforeUnmount(() => { clearTimeout(intro); transition?.kill(); media?.removeEv
         <ParchmentLetter ref="letter" :visitor-name="visitorName" :reduced-motion="reducedMotion" :skip-requested="skipRequested" @complete="completed" @writing="writing">
           <RSVPButtons v-if="scene === 'COMPLETED' || scene === 'RSVP'" :visitor-name="visitorName" :response="response" :submitting="submitting" :error="submissionError" :pending-answer="pendingAnswer" @answer="rsvp" />
         </ParchmentLetter>
-        <div v-if="scene === 'COMPLETED' || scene === 'RSVP'" class="replay-controls"><button :disabled="submitting" @click="restart"><span aria-hidden="true">↻</span> إعادة مشاهدة الدعوة</button><span aria-hidden="true">·</span><button :disabled="submitting" @click="rename">تغيير الاسم</button></div>
+        <div v-if="scene === 'COMPLETED' || scene === 'RSVP'" class="replay-controls" style="flex-wrap:wrap"><button :disabled="submitting" @click="restart"><span aria-hidden="true">↻</span> إعادة مشاهدة الدعوة</button><span aria-hidden="true">·</span><button :disabled="submitting" @click="rename">تغيير الاسم</button><span aria-hidden="true">·</span><button :disabled="submitting" @click="anotherPerson">تسجيل شخص آخر</button></div>
       </div>
     </main>
     <button v-if="canSkip" class="skip-control" @click="skip">تخطي الحركة <span aria-hidden="true">»</span></button>

@@ -30,8 +30,10 @@ onMounted(() => {
     return
   }
   wings = [
-    gsap.to(scope.querySelector('.owl-wing-left'), { rotation: 38, scaleY: .56, duration: .42, yoyo: true, repeat: -1, ease: 'sine.inOut', transformOrigin: '220px 148px' }),
-    gsap.to(scope.querySelector('.owl-wing-right'), { rotation: -38, scaleY: .56, duration: .42, delay: .06, yoyo: true, repeat: -1, ease: 'sine.inOut', transformOrigin: '280px 148px' }),
+    // SVG-space shoulder pivots: CSS transformOrigin is relative to the wing's
+    // bounding box and offsets the joint when the feather fan is transformed.
+    gsap.to(scope.querySelector('.owl-wing-left'), { rotation: 38, scaleY: .56, duration: .42, yoyo: true, repeat: -1, ease: 'sine.inOut', svgOrigin: '220 148', smoothOrigin: false }),
+    gsap.to(scope.querySelector('.owl-wing-right'), { rotation: -38, scaleY: .56, duration: .42, yoyo: true, repeat: -1, ease: 'sine.inOut', svgOrigin: '280 148', smoothOrigin: false }),
   ]
   flight = gsap.timeline({ onComplete: () => emit('delivered') })
   flight.to(scope, { opacity: 1, scale: .38, y: '-15vh', rotation: 4, duration: 1.1, ease: 'power1.in' })
@@ -67,6 +69,7 @@ onBeforeUnmount(() => { flight?.kill(); wings.forEach(tween => tween.kill()) })
         </g>
         <g class="owl-wing-left">
           <g transform="translate(220 148) rotate(-62)">
+            <ellipse cx="0" cy="-8" rx="13" ry="23" fill="url(#owl-covert)" />
             <g v-for="(feather, i) in feathers" :key="i" :transform="`rotate(${feather.angle})`">
               <path :d="featherPath(feather.length, feather.width)" fill="url(#owl-flight-feather)" stroke="#8e9694" stroke-width=".55" />
               <path :d="`M0 -5L0 ${-feather.length*.95}`" stroke="#7d8885" stroke-width=".6" opacity=".65" />
@@ -77,6 +80,7 @@ onBeforeUnmount(() => { flight?.kill(); wings.forEach(tween => tween.kill()) })
         </g>
         <g class="owl-wing-right">
           <g transform="translate(280 148) scale(-1 1) rotate(-62)">
+            <ellipse cx="0" cy="-8" rx="13" ry="23" fill="url(#owl-covert)" />
             <g v-for="(feather, i) in feathers" :key="i" :transform="`rotate(${feather.angle})`">
               <path :d="featherPath(feather.length, feather.width)" fill="url(#owl-flight-feather)" stroke="#8e9694" stroke-width=".55" />
               <path :d="`M0 -5L0 ${-feather.length*.95}`" stroke="#7d8885" stroke-width=".6" opacity=".65" />

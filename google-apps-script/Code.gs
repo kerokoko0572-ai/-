@@ -1,5 +1,5 @@
 /* Configure SPREADSHEET_ID and SHARED_SECRET in Project Settings > Script properties. */
-var RESPONSE_HEADERS = ['الاسم', 'حالة الحضور', 'تاريخ ووقت الرد', 'Response ID'];
+var RESPONSE_HEADERS = ['الاسم', 'حالة الحضور', 'تاريخ ووقت التسجيل', 'Response ID'];
 var CAIRO_ZONE = 'Africa/Cairo';
 
 function jsonResponse(value) {
@@ -41,12 +41,12 @@ function configureDashboard(book) {
   sheet.getRange('B1').setValue('القيمة');
   sheet.getRange('B2:B5').setFormulas([
     ['=COUNTA(Responses!D2:D)'],
-    ['=COUNTIF(Responses!B2:B,"حاضر")'],
-    ['=COUNTIF(Responses!B2:B,"معتذر")'],
+    ['=COUNTIF(Responses!B2:B,"هحضر")'],
+    ['=COUNTIF(Responses!B2:B,"مش هقدر")'],
     ['=IFERROR(B3/B2,0)']
   ]);
   sheet.getRange('B5').setNumberFormat('0.0%');
-  sheet.getRange('D1:E3').setValues([['حالة الحضور', 'العدد'], ['حاضر', ''], ['معتذر', '']]);
+  sheet.getRange('D1:E3').setValues([['حالة الحضور', 'العدد'], ['هحضر', ''], ['مش هقدر', '']]);
   sheet.getRange('E2:E3').setFormulas([['=B3'], ['=B4']]);
   sheet.getRange('A1:B1').setFontWeight('bold').setBackground('#651d25').setFontColor('#e9d3a5');
   sheet.setColumnWidths(1, 5, 190);
@@ -62,8 +62,22 @@ function setupSpreadsheet() {
   try {
     var book = SpreadsheetApp.openById(config.id);
     book.setSpreadsheetTimeZone(CAIRO_ZONE);
-    responsesSheet(book);
+    var responses = responsesSheet(book);
+    responses.setRightToLeft(true);
+    responses.setFrozenRows(1);
+    responses.getRange('A:D').setHorizontalAlignment('right');
+    if (!responses.getFilter()) responses.getRange(1, 1, responses.getMaxRows(), 4).createFilter();
+    responses.setConditionalFormatRules([
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('هحضر').setBackground('#d9ead3').setFontColor('#274e13').setRanges([responses.getRange('B2:B')]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('مش هقدر').setBackground('#f4cccc').setFontColor('#990000').setRanges([responses.getRange('B2:B')]).build()
+    ]);
+    responses.autoResizeColumns(1, 4);
     configureDashboard(book);
+    var dashboard = book.getSheetByName('Dashboard');
+    dashboard.setRightToLeft(true);
+    dashboard.getRange('A1:B5').setFontSize(12).setVerticalAlignment('middle');
+    dashboard.setRowHeights(1, 5, 34);
+    dashboard.getRange('B2:B5').setFontWeight('bold').setBackground('#f3eee3');
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
 }
@@ -87,7 +101,7 @@ function doPost(e) {
     var found = sheet.getLastRow() > 1 ? sheet.getRange(2, 4, sheet.getLastRow() - 1, 1).createTextFinder(data.responseId).matchEntireCell(true).matchCase(false).useRegularExpression(false).findNext() : null;
     var row = found ? found.getRow() : sheet.getLastRow() + 1;
     var timestamp = Utilities.formatDate(new Date(), CAIRO_ZONE, 'yyyy-MM-dd HH:mm:ss');
-    sheet.getRange(row, 1, 1, 4).setNumberFormat('@').setValues([[safeName(name), data.answer === 'yes' ? 'حاضر' : 'معتذر', timestamp, data.responseId.toLowerCase()]]);
+    sheet.getRange(row, 1, 1, 4).setNumberFormat('@').setValues([[safeName(name), data.answer === 'yes' ? 'هحضر' : 'مش هقدر', timestamp, data.responseId.toLowerCase()]]);
     SpreadsheetApp.flush(); // Acknowledge only after pending spreadsheet writes complete.
     return jsonResponse({ ok: true, responseId: data.responseId, answer: data.answer, timestamp: timestamp });
   } catch (error) {
