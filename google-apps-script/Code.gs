@@ -1,5 +1,5 @@
 /* Configure SPREADSHEET_ID and SHARED_SECRET in Project Settings > Script properties. */
-var RESPONSE_HEADERS = ['الاسم', 'حالة الحضور', 'تاريخ ووقت التسجيل', 'Response ID'];
+var RESPONSE_HEADERS = ['الاسم', 'حالة الحضور', 'تاريخ ووقت الرد', 'Response ID'];
 var CAIRO_ZONE = 'Africa/Cairo';
 
 function jsonResponse(value) {
