@@ -36,7 +36,7 @@ test('complete cinematic invitation, synchronized ink, RSVP, replay, skip and ch
   await waitScene(page, 'ENVELOPE')
   await expect(page.locator('.mail-name')).toHaveText(name)
   await expect(page.locator('.mail-to')).toHaveText('إلى الشماس المدعو')
-  await expect(page.locator('.mail-postage')).toHaveText('بالبومة السريعة')
+  await expect(page.locator('.mail-postage')).toHaveText('بالبومة ')
   await screenshot(page, 'desktop-personalized-envelope')
   await page.getByRole('button', { name: `افتح الجواب المرسل إلى ${name}`, exact: true }).click()
   await waitScene(page, 'OPENING')

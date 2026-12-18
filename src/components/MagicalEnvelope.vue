@@ -68,7 +68,7 @@ onBeforeUnmount(() => { entrance?.kill(); openingTimeline?.kill(); addressObserv
       <div ref="address" class="mail-address">
         <span class="mail-to">إلى الشماس المدعو</span>
         <bdi class="mail-name" dir="auto">{{ visitorName }}</bdi>
-        <span class="mail-postage">بالبومة السريعة</span>
+        <span class="mail-postage">بالبومة </span>
       </div>
       <div ref="flap" class="envelope-flap" aria-hidden="true"><span class="flap-paper"/><span class="flap-edge"/></div>
       <WaxSeal class="envelope-seal" decorative :cracked="sealCracked" />
